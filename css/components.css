@@ -1,0 +1,120 @@
+/* =========================
+   Reset badge
+========================= */
+#reset-substats{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding-right: 0.1em;
+}
+
+#reset-substats:hover{
+  filter: brightness(1.15);
+}
+
+.reset-badge{
+  display: inline-flex;
+  align-items: center;
+}
+
+.reset-badge svg{
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* nudge icon left a bit */
+#reset-substats svg{
+  margin-left: -5px;
+  transform-origin: 50% 50%;
+}
+
+#reset-substats:hover svg{
+  animation: reset-spin 0.9s linear infinite;
+}
+
+@keyframes reset-spin{
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* =========================
+   Settings header divider
+========================= */
+.result-header{
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+body:not(.dark-mode) .result-header{
+  border-bottom-color: rgba(0,0,0,0.12);
+}
+
+/* =========================
+   Upgrade +/- buttons (compact)
+========================= */
+.upgrade-stepper .upgrade-btn{
+  width: 24px;
+  height: 18px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+  border-radius: 4px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.upgrade-stepper .btn{
+  min-height: unset;
+}
+
+.upgrade-stepper .upgrade-btn:hover{
+  background-color: rgba(255,255,255,0.06);
+}
+
+/* =========================
+   Footer divider
+========================= */
+.footer-divider{
+  border-color: #ccc;
+}
+
+/* =========================
+   Discord badge
+========================= */
+.discord-badge{
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: #5865F2;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.discord-badge .bi-discord{
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* =========================
+   Tooltip
+========================= */
+.tooltip-inner{
+  text-align: left;
+}
+
+/* =========================
+   Language selector scaling (only that one)
+========================= */
+.bootstrap-select > .dropdown-toggle[data-id="languageSelect"]{
+  transform: scale(0.85);
+  transform-origin: right center;
+}

@@ -1,0 +1,50 @@
+/* =========================
+   Base
+========================= */
+
+:root {
+  --font-main: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body{
+  background-color:var(--bg-far);
+  color:var(--text-color);
+  transition:all .3s ease;
+
+
+  /* GLOBAL FONT */ 
+  font-family: var(--font-main);
+}
+
+.card,.navbar,.dropdown-menu{
+  background-color:var(--bg-section) !important;
+  color:var(--text-color) !important;
+  transition:all .3s ease;
+}
+
+/* =========================
+   Form controls
+========================= */
+.form-control,.form-select{
+  background-color:var(--bg-section) !important;
+  color:var(--text-color) !important;
+  border:1px solid #ced4da;
+  border-radius:.25rem;
+  height:calc(2.25rem + 2px);
+  padding:.375rem .75rem;
+  line-height:1.5;
+  box-sizing:border-box;
+}
+
+/* =========================
+   Navbar / Cards / Footer
+========================= */
+.navbar-brand img{ max-height:40px; }
+
+.container .card{ margin-bottom:.5rem; }
+
+footer{ color:var(--text-color); }
+footer h6,footer p{ color:var(--text-color); margin-bottom:.25rem; }
+footer a{ color:#0d6efd; text-decoration:none; }
+footer a:hover{ text-decoration:underline; }
+footer .container{ padding:0 1rem; }

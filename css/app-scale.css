@@ -1,0 +1,5 @@
+/* Root wrapper around the whole app (see index.template.html) */
+.app-scale {
+  width: 100%;
+  min-height: 100vh;
+}

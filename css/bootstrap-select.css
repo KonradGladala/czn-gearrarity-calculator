@@ -1,0 +1,97 @@
+/* =========================
+   Bootstrap-select dropdown
+========================= */
+
+/* Base text color */
+.bootstrap-select .btn,
+.bootstrap-select .dropdown-item{
+  color: var(--text-color) !important;
+}
+
+/* Button */
+.bootstrap-select .btn{
+  background-color: var(--dropdown-btn-bg);
+  border-color: #ced4da;
+}
+
+body.dark-mode .bootstrap-select .btn{
+  border-color: #444 !important;
+}
+
+/* Menu panel */
+.bootstrap-select .dropdown-menu{
+  background-color: var(--dropdown-btn-bg);
+  color: var(--text-color);
+}
+
+body.dark-mode .bootstrap-select .dropdown-menu{
+  background-color: #2c2c2c !important;
+}
+
+/* Items */
+.bootstrap-select .dropdown-item{
+  border-bottom: 1px solid #4444;
+  padding: .25rem 1rem;
+}
+
+.bootstrap-select .dropdown-item:last-child{
+  border-bottom: 0 !important;
+}
+
+/* Hover (non-active) */
+.bootstrap-select .dropdown-item:not(.active):hover{
+  background-color: rgba(0,0,0,.1);
+}
+
+body.dark-mode .bootstrap-select .dropdown-item:not(.active):hover{
+  background-color: #dae0e5 !important; /* your chosen light gray */
+}
+
+/* Dark mode hover text inside item */
+body.dark-mode .bootstrap-select .dropdown-item:not(.active):hover *{
+  color: #121212 !important;
+}
+
+/* Kill extra menu padding */
+.bootstrap-select .dropdown-menu,
+.bootstrap-select .dropdown-menu.inner{
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Limit dropdown height */
+.bootstrap-select .dropdown-menu.inner{
+  max-height: 260px !important;
+  overflow-y: auto !important;
+}
+
+/* Force dropdowns to open downward */
+.bootstrap-select.dropup .dropdown-menu{
+  top: 100% !important;
+  bottom: auto !important;
+  transform: none !important;
+}
+
+/* Disable already-used substats */
+.bootstrap-select .dropdown-menu li.unique-disabled > a{
+  opacity: 0.5 !important;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* Open-state text fix (keep light bg, ensure readable text) */
+body.dark-mode .bootstrap-select.show > .dropdown-toggle,
+body.dark-mode .bootstrap-select > .dropdown-toggle[aria-expanded="true"],
+body.dark-mode .bootstrap-select.show .filter-option,
+body.dark-mode .bootstrap-select.show .filter-option *{
+  color: #121212 !important;
+}
+
+/* Remove bootstrap-select focus/click glow (you kept outline separately) */
+.bootstrap-select > .dropdown-toggle,
+.bootstrap-select > .dropdown-toggle:focus,
+.bootstrap-select > .dropdown-toggle:focus-visible,
+.bootstrap-select > .dropdown-toggle:active,
+.bootstrap-select.show > .dropdown-toggle{
+  box-shadow: none !important;
+}

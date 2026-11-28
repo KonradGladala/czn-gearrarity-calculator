@@ -1,0 +1,37 @@
+<div id="substats-card" class="card p-3">
+  <div class="d-flex align-items-center justify-content-between mb-2 result-header">
+    <div class="d-flex align-items-center gearstats-left">
+      <h5 class="card-title mb-0">Gear Stats</h5>
+
+      <!-- Tier selector -->
+      <div class="tier-radio ml-2">
+        <label><input type="radio" name="weapon-tier" value="I" checked><span>I</span></label>
+        <label><input type="radio" name="weapon-tier" value="II"><span>II</span></label>
+        <label><input type="radio" name="weapon-tier" value="III"><span>III</span></label>
+        <label><input type="radio" name="weapon-tier" value="IV"><span>IV</span></label>
+        <label><input type="radio" name="weapon-tier" value="V"><span>V</span></label>
+        <label><input type="radio" name="weapon-tier" value="VI"><span>VI</span></label>
+      </div>
+    </div>
+
+    <span id="reset-substats" class="badge badge-secondary reset-badge">
+      Reset
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 5a7 7 0 1 1-6.32 4H3l3.5-3.5L10 9H7.68A5 5 0 1 0 12 7V5z"/>
+      </svg>
+    </span>
+  </div>
+
+  <div id="mainstat" class="substat-row main-stat-row">
+    <select
+      id="main-stat-select"
+      class="selectpicker form-control"
+      data-width="100%"
+      title="Main Stat"
+    >
+    </select>
+  </div>
+
+  <div class="substats-label">Substats</div>
+  <div id="substats"></div>
+</div>

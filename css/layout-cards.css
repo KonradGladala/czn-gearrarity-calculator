@@ -1,0 +1,160 @@
+/* =========================
+   Card + Panel layout (single source of truth)
+   - spacing between panels
+   - grid columns/rows
+   - card sizing + positioning
+========================= */
+
+:root{
+  --panel-gap: 12px;
+
+  /* Baseline column sizes (LAPTOP TARGET) */
+  --col-left-min: 150px;   /* Agent column min */
+  --col-left-max: 155px;   /* Agent column max */
+
+  --col-mid-min: 320px;    /* Substats column min */
+  --col-mid-max: 380px;    /* Substats column max */
+}
+
+/* =========================
+   Page width baseline
+   (keeps layout perfect on laptops)
+========================= */
+.container{
+  max-width: 1180px;   /* laptop baseline */
+}
+
+/* =========================
+   Spacing
+========================= */
+.panel-row{
+  gap: var(--panel-gap);
+}
+
+.panel-section{
+  margin-bottom: var(--panel-gap);
+}
+.panel-section:last-child{
+  margin-bottom: 0;
+}
+
+/* =========================
+   Card sizing
+========================= */
+#rarity-card { min-width: 180px; }
+
+#extra-card{
+  min-width: var(--col-left-min);
+  max-width: var(--col-left-max);
+}
+
+#substats-card{
+  min-width: var(--col-mid-min);
+  max-width: var(--col-mid-max);
+}
+
+#result-card{
+  max-height: 210px;   /* reserved space for future settings */
+  min-height: 210px;   /* reserved space for future settings */
+}
+
+#extra-card .card-title{
+  white-space: nowrap;
+}
+
+/* =========================
+   Grid layout (Rows 2 + 3)
+========================= */
+.panel-grid{
+  display: grid;
+  grid-template-columns:
+    max-content
+    minmax(var(--col-mid-min),  var(--col-mid-max))
+    1fr;
+  gap: var(--panel-gap);
+  align-items: stretch;
+
+  justify-content: start; /* prevents extra “spread” feeling */
+}
+
+/* Row 1 */
+.panel-grid #extra-card{
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.panel-grid #substats-card{
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.panel-grid #rating-card{
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  min-width: 0;
+}
+
+/* Row 2 */
+.panel-grid #result-card{
+  grid-column: 1 / span 2;  /* under Agent + Substats */
+  grid-row: 2;
+  min-width: 0;
+}
+
+/* =========================
+   Overflow safety
+========================= */
+.panel-grid,
+.panel-row{
+  min-width: 0;
+}
+
+.panel-grid > .card{
+  min-width: 0;
+}
+
+/* =========================
+   Wide screen enhancement
+   (ONLY applies on large monitors)
+========================= */
+@media (min-width: 1600px){
+
+  .container{
+    max-width: 1320px;   /* expands gracefully */
+  }
+
+  :root{
+    --col-left-max: 170px;
+    --col-mid-max: 420px;
+  }
+}
+
+
+
+/* Scale entire app on large screens */
+.app-scale{
+  transform-origin: top center;
+
+  /* 
+     1.00 = laptop baseline
+     smoothly grows up to ~1.18 on very large screens
+  */
+  transform: scale(
+    clamp(
+      1,
+      (100vw - 1400px) / 3000 + 1,
+      1.18
+    )
+  );
+}
+
+/* Keep scaled content centered */
+.app-scale > .container{
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Prevent horizontal scroll caused by scaling */
+body{
+  overflow-x: hidden;
+}

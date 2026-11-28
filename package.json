@@ -1,0 +1,13 @@
+{
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "chokidar \"index.template.html\" \"partials/**/*.html\" -c \"npm run build\"",
+    "serve": "npx live-server .",
+    "dev": "npm run watch & npm run serve"
+  },
+  "devDependencies": {
+    "chokidar-cli": "^3.0.0",
+    "live-server": "^1.2.2"
+  }
+}
