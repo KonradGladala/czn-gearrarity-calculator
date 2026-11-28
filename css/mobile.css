@@ -78,3 +78,116 @@
     height: auto !important;
   }
 }
+
+/* =========================
+   Phones & tablets: fixes
+========================= */
+@media (max-width: 1000px){
+  /* Settings card grows with its content instead of spilling into the footer */
+  #result-card{
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+
+  /* Agent card uses the full width, preview centred */
+  #extra-card{
+    max-width: none !important;
+    align-items: center;
+  }
+  #extra-card .card-title{ align-self: flex-start; }
+
+  /* Card headers wrap instead of squashing */
+  .result-header{
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .gearstats-left{
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+  .gearstats-left .card-title{ white-space: nowrap; }
+
+  /* iOS zooms the page when a focused input has text < 16px */
+  input.form-control,
+  .bs-searchbox input{
+    font-size: 16px !important;
+  }
+
+  /* Footer columns: a bit of breathing room above */
+  footer{ margin-top: 8px; }
+}
+
+@media (max-width: 480px){
+  .container{
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* one checkbox per line */
+  .settings-left{
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Rating header: toggle drops under the title, smaller label */
+  #rating-card .adv-mode-wrap{
+    width: 100%;
+  }
+  #rating-card .adv-label{ font-size: 0.85rem; }
+
+  /* Upgrade level header stays on one line */
+  #upgrade-card .card-title{ font-size: 1.1rem; }
+  .card-title{ font-size: 1.15rem; }
+
+  /* Substat rows: slightly narrower value box */
+  #substats .substat-value,
+  .settings-mirror-value{
+    max-width: 80px !important;
+  }
+  .settings-mirror-row{
+    grid-template-columns: 1fr 80px;
+  }
+}
+
+/* =========================
+   Light mode: section labels were hard-coded white
+========================= */
+body:not(.dark-mode) #substats-card .substats-label,
+body:not(.dark-mode) .settings-mirror-label{
+  color: rgba(0,0,0,0.55);
+}
+body:not(.dark-mode) #substats-card .substats-label::after,
+body:not(.dark-mode) .settings-mirror-label::after{
+  background: rgba(0,0,0,0.12);
+}
+body:not(.dark-mode) .substat-value:disabled{
+  background-color: rgba(0,0,0,0.04);
+  color: rgba(0,0,0,0.5);
+  border-color: rgba(0,0,0,0.2);
+}
+
+/* =========================
+   Very small phones (≤ 400px)
+========================= */
+@media (max-width: 400px){
+  /* substat dropdowns: smaller text so long names fit */
+  #substats .bootstrap-select > .dropdown-toggle,
+  #mainstat .bootstrap-select > .dropdown-toggle{
+    font-size: 0.8rem;
+    padding-left: 8px;
+    padding-right: 20px;
+  }
+  #substats .bootstrap-select > .dropdown-toggle img{
+    width: 13px !important;
+    height: 13px !important;
+    margin-right: 5px !important;
+  }
+  #substats .substat-value,
+  .settings-mirror-value{
+    max-width: 68px !important;
+  }
+
+  /* rating table fits without sideways scrolling */
+  .rating-table{ font-size: 0.7rem; }
+  .rating-table th, .rating-table td{ padding: 4px 2px; }
+  .rating-table th{ letter-spacing: 0; }
+}

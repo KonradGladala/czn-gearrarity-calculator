@@ -37,7 +37,7 @@
 
 .checkbox-wrapper-4 * {
   box-sizing: border-box;
-  color: white;
+  color: var(--text-color);
   margin-top: -3px;
   margin-bottom: 1px;
 }
@@ -51,7 +51,8 @@
   border-radius: 6px;
   overflow: hidden;
   transition: all 0.2s ease;
-  display: inline-block;
+  display: inline-flex;
+  align-items: flex-start;
 }
 
 .checkbox-wrapper-4 .cbx:not(:last-child) {
@@ -59,12 +60,13 @@
 }
 
 .checkbox-wrapper-4 .cbx span {
-  float: left;
+  float: none;
   vertical-align: middle;
   transform: translate3d(0, 0, 0);
 }
 
 .checkbox-wrapper-4 .cbx span:first-child {
+  flex: 0 0 auto;
   position: relative;
   width: 18px;
   height: 18px;
@@ -126,7 +128,6 @@
 @media screen and (max-width: 640px) {
   .checkbox-wrapper-4 .cbx {
     width: 100%;
-    display: inline-block;
   }
 }
 
@@ -209,7 +210,7 @@
 .settings-left {
   display: grid;
   grid-template-columns: 1fr 1fr; /* two columns */
-  gap: 8px -150px;                  /* row gap, column gap */
+  gap: 8px 12px;                    /* row gap, column gap */
 }
 
 

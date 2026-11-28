@@ -57,17 +57,41 @@ function buildAgentOptions(agentsMap) {
   return html;
 }
 
+// Name label shown over the placeholder when an agent has no portrait yet
+function setNameOverlay(imgEl, text) {
+  const box = imgEl.parentElement;
+  if (!box) return;
+  let label = box.querySelector(".agent-name-overlay");
+  if (!text) {
+    label?.remove();
+    return;
+  }
+  if (!label) {
+    label = document.createElement("span");
+    label.className = "agent-name-overlay";
+    box.appendChild(label);
+  }
+  label.textContent = text;
+}
+
 function setPreview(imgEl, agentsMap, key) {
   const a = agentsMap?.[key];
 
   if (!a || key === DEFAULT_KEY) {
     imgEl.src = PLACEHOLDER_IMG;
     imgEl.alt = "No agent selected";
+    setNameOverlay(imgEl, "");
     return;
   }
 
   imgEl.src = a.img || PLACEHOLDER_IMG;
   imgEl.alt = a.name || "Selected agent";
+  imgEl.onerror = () => {
+    imgEl.onerror = null;
+    imgEl.src = PLACEHOLDER_IMG;
+    setNameOverlay(imgEl, a.name || key);
+  };
+  setNameOverlay(imgEl, a.img ? "" : a.name || key);
 }
 
 let selectedAgent = null; // agents.json entry (or null for Default)

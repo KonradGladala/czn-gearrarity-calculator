@@ -232,3 +232,20 @@
   transform: none !important;
   inset: auto auto auto 0 !important;
 }
+/* Agent without a portrait yet: name over the placeholder */
+.agent-preview .agent-name-overlay{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  padding: 16px 4px;
+  background: rgba(0,0,0,0.9);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}

@@ -172,3 +172,10 @@ body.dark-mode{
   .rating-table th, .rating-table td{ padding: 4px 3px; }
   .rating-table .stat img{ display: none; }
 }
+
+.rating-table .h-short{ display: none; }
+@media (max-width: 400px){
+  .rating-table .h-full{ display: none; }
+  .rating-table .h-short{ display: inline; }
+  .rating-table td:first-child{ hyphens: auto; }
+}
