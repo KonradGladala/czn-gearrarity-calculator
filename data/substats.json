@@ -1,49 +1,51 @@
 {
   "_readme": [
     "Value of ONE substat roll at its highest possible result, per rarity.",
-    "Fill each null with a number (max roll) or {\"min\": x, \"max\": y}.",
-    "Stats left null are shown as 'no roll data' and excluded from the rating.",
-    "Source: Memory Fragment Probability Spreadsheet (see footer link)."
+    "Each entry is a number (max roll) or {\"min\": x, \"max\": y}. Use null for unknown stats.",
+    "Stats left null are shown as 'no data' and excluded from the rating.",
+    "!! The current numbers are EXAMPLE VALUES, not real game data. Replace them and set \"placeholder\" to false.",
+    "Source for real values: Memory Fragment Probability Spreadsheet (see footer link)."
   ],
+  "placeholder": true,
   "rollValues": {
     "legendary": {
-      "atk+": null,
-      "def+": null,
-      "hp+": null,
-      "atk%": null,
-      "def%": null,
-      "hp%": null,
-      "critChance": null,
-      "critDamage": null,
-      "ego": null,
-      "extraDamage": null,
-      "damageOverTime": null
+      "atk+": 25,
+      "def+": 15,
+      "hp+": 60,
+      "atk%": 3.0,
+      "def%": 3.5,
+      "hp%": 3.0,
+      "critChance": 2.5,
+      "critDamage": 5.0,
+      "ego": 2,
+      "extraDamage": 3.0,
+      "damageOverTime": 3.0
     },
     "rare": {
-      "atk+": null,
-      "def+": null,
-      "hp+": null,
-      "atk%": null,
-      "def%": null,
-      "hp%": null,
-      "critChance": null,
-      "critDamage": null,
-      "ego": null,
-      "extraDamage": null,
-      "damageOverTime": null
+      "atk+": 20,
+      "def+": 12,
+      "hp+": 48,
+      "atk%": 2.4,
+      "def%": 2.8,
+      "hp%": 2.4,
+      "critChance": 2.0,
+      "critDamage": 4.0,
+      "ego": 2,
+      "extraDamage": 2.4,
+      "damageOverTime": 2.4
     },
     "uncommon": {
-      "atk+": null,
-      "def+": null,
-      "hp+": null,
-      "atk%": null,
-      "def%": null,
-      "hp%": null,
-      "critChance": null,
-      "critDamage": null,
-      "ego": null,
-      "extraDamage": null,
-      "damageOverTime": null
+      "atk+": 15,
+      "def+": 9,
+      "hp+": 36,
+      "atk%": 1.8,
+      "def%": 2.1,
+      "hp%": 1.8,
+      "critChance": 1.5,
+      "critDamage": 3.0,
+      "ego": 1,
+      "extraDamage": 1.8,
+      "damageOverTime": 1.8
     }
   }
 }

@@ -26,6 +26,8 @@ Rating = score ÷ best possible.
 Fill each `null` with a number, or `{ "min": x, "max": y }`.
 Stats left `null` show as "no data" and are left out of the rating.
 
+> **Note:** the values in the file now are **example numbers**, not real game data (`"placeholder": true`). The Rating card shows a notice while that flag is on. Replace the numbers with real ones and set `"placeholder": false`.
+
 Agents in `data/agents.json` can also have an optional `"weights": { "critDamage": 1.5, "hp+": 0 }` object. Weights you type in Settings take priority over these.
 
 ## Development
