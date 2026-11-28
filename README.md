@@ -1,5 +1,7 @@
 # Chaos Zero Nightmare Gear Calculator
 
+**Live site:** https://konradgladala.github.io/czn-gearrarity-calculator/
+
 Rate Chaos Zero Nightmare memory fragments by how well their substats rolled.
 
 ## Use
