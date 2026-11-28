@@ -1,0 +1,258 @@
+/* settings-checkboxes.css */
+
+.settings-section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.settings-section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.settings-checkpoints-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 900px) {
+  .settings-checkpoints-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+
+
+
+/* -------------------------
+   Checkbox style (unchanged)
+-------------------------- */
+
+.checkbox-wrapper-4 * {
+  box-sizing: border-box;
+  color: white;
+  margin-top: -3px;
+  margin-bottom: 1px;
+}
+
+.checkbox-wrapper-4 .cbx {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+  padding: 1px 0px;
+  padding-top: 7px;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.checkbox-wrapper-4 .cbx:not(:last-child) {
+  margin-right: 6px;
+}
+
+.checkbox-wrapper-4 .cbx span {
+  float: left;
+  vertical-align: middle;
+  transform: translate3d(0, 0, 0);
+}
+
+.checkbox-wrapper-4 .cbx span:first-child {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  transform: scale(1);
+  border: 1px solid #cccfdb;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 1px rgba(0,16,75,0.05);
+}
+
+.checkbox-wrapper-4 .cbx span:first-child svg {
+  position: absolute;
+  top: 3px;
+  left: 2px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 16px;
+  stroke-dashoffset: 16px;
+  transition: all 0.3s ease;
+  transition-delay: 0.1s;
+  transform: translate3d(0, 0, 0);
+}
+
+.checkbox-wrapper-4 .cbx span:last-child {
+  padding-left: 8px;
+  line-height: 18px;
+}
+
+.checkbox-wrapper-4 .cbx:hover span:first-child {
+  border-color: var(--upgrade-color);
+}
+
+.checkbox-wrapper-4 .inp-cbx {
+  position: absolute;
+  visibility: hidden;
+}
+
+.checkbox-wrapper-4 .inp-cbx:checked + .cbx span:first-child {
+  background: var(--upgrade-color);
+  border-color: var(--upgrade-color);
+  animation: wave-4 0.4s ease;
+}
+
+.checkbox-wrapper-4 .inp-cbx:checked + .cbx span:first-child svg {
+  stroke-dashoffset: 0;
+}
+
+.checkbox-wrapper-4 .inline-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media screen and (max-width: 640px) {
+  .checkbox-wrapper-4 .cbx {
+    width: 100%;
+    display: inline-block;
+  }
+}
+
+@-moz-keyframes wave-4 {
+  50% { transform: scale(0.9); }
+}
+@-webkit-keyframes wave-4 {
+  50% { transform: scale(0.9); }
+}
+@-o-keyframes wave-4 {
+  50% { transform: scale(0.9); }
+}
+@keyframes wave-4 {
+  50% { transform: scale(0.9); }
+}
+
+
+
+/* -------------------------
+   NEW Settings layout
+   (substat row under checkboxes)
+-------------------------- */
+
+/* Stack everything in the Settings card body */
+.settings-body{
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* space between checkbox block and mirror row */
+}
+
+/* Keep checkboxes grouped */
+.settings-left{
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* space between the two checkboxes */
+}
+
+/* Mirror row = same vibe as substats row (dropdown + value) */
+.settings-mirror-row{
+  display: grid;
+  grid-template-columns: 1fr 90px; /* match your substats layout */
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+}
+
+/* bootstrap-select wrapper must stretch inside grid cell */
+.settings-mirror-row .bootstrap-select{
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* value input fills its grid column */
+.settings-mirror-row .settings-mirror-value{
+  width: 100% !important;
+  max-width: none !important;
+}
+
+.settings-mirror-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 0.75rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+
+  margin: -5px 0 -5px;
+}
+
+.settings-mirror-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.10);
+}
+
+.settings-left {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two columns */
+  gap: 8px -150px;                  /* row gap, column gap */
+}
+
+
+
+/* limit dropdown height so it never goes off-screen */
+.settings-mirror + .dropdown-toggle + .dropdown-menu .inner {
+    max-height: 220px !important;  /* adjust as needed */
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* force caret always down */
+.settings-mirror + .dropdown-toggle .caret {
+    transform: rotate(0deg) !important;
+    transition: none !important;
+}
+
+
+
+/* Visual indicator for disabled inputs */
+.substat-value:disabled {
+    background-color: rgba(255, 255, 255, 0.05); /* subtle gray/transparent */
+    color: rgba(255, 255, 255, 0.5);             /* faded text */
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.2);
+    opacity: 1; /* keep it visible even though disabled */
+}
+
+/* Optional: smoother transition when enabling/disabling */
+.substat-value {
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+
+/* Make the dropdown button visually disabled */
+.settings-mirror:disabled + .dropdown-toggle {
+    background-color: rgba(255,255,255,0.05) !important;
+    color: rgba(255,255,255,0.5) !important;
+    cursor: not-allowed !important;
+    border-color: rgba(255,255,255,0.2) !important;
+}
+
+/* Also force caret to look faded if needed */
+.settings-mirror:disabled + .dropdown-toggle .caret {
+    border-top-color: rgba(255,255,255,0.5) !important;
+}

@@ -1,0 +1,27 @@
+<div id="extra-card" class="card p-3">
+  <h5 class="card-title mb-2">Agent Preset</h5>
+
+  <div class="agent-preview mb-2">
+    <img
+      id="agent-image"
+      src="elements/characters/placeholder.webp"
+      alt="Selected agent"
+      loading="lazy"
+    />
+  </div>
+
+  <select
+    id="agent-select"
+    class="selectpicker form-control"
+    data-width="123px"
+    data-live-search="true"
+    data-live-search-placeholder="Search agent..."
+    data-none-results-text="No matches found"
+    data-dropup-auto="false"
+    data-display="static"
+    data-container="#extra-card"
+    title="Select Agent"
+  >
+    <option value="default" data-subtext="(Recommended)">Default</option>
+  </select>
+</div>

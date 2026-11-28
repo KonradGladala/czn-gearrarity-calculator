@@ -1,0 +1,47 @@
+<div id="result-card" class="card p-3">
+  <!-- HEADER -->
+  <div class="d-flex align-items-center justify-content-between mb-2 result-header">
+    <h5 class="card-title mb-0">Settings</h5>
+  </div>
+
+  <!-- BODY -->
+  <div class="settings-body">
+
+    <!-- Checkboxes -->
+    <div class="settings-left">
+      <div class="checkbox-wrapper-4">
+        <input class="inp-cbx" id="showMaxRolls" type="checkbox">
+        <label class="cbx" for="showMaxRolls">
+          <span><svg width="12px" height="10px"></svg></span>
+          <span>Show Max Rolls Per Stat</span>
+        </label>
+      </div>
+
+        <!-- NEW CHECKBOX -->
+  <div class="checkbox-wrapper-4">
+    <input class="inp-cbx" id="useFlatDist" type="checkbox">
+    <label class="cbx" for="useFlatDist">
+      <span><svg width="12px" height="10px"></svg></span>
+      <span>Use Flat Stat Distribution</span>
+    </label>
+  </div>
+
+      <div class="checkbox-wrapper-4">
+        <input class="inp-cbx" id="showScorePerStat" type="checkbox">
+        <label class="cbx" for="showScorePerStat">
+          <span><svg width="12px" height="10px"></svg></span>
+          <span>Show Score Per Stat</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Mirrored Substat label -->
+<div class="settings-mirror-label">Stats Weight Distribution</div>
+    <!-- Mirrored Substat row (LOCKED) - now UNDER checkboxes -->
+    <div class="settings-mirror-row">
+      <select class="selectpicker form-control settings-mirror" data-width="100%" title="Select Substat"></select>
+      <input type="text" class="form-control ml-2 substat-value settings-mirror-value" placeholder="Value">
+    </div>
+
+  </div>
+</div>

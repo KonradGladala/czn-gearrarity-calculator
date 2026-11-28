@@ -1,0 +1,184 @@
+/* =========================
+   Gear tier radio (compact, header-friendly)
+   - No :has() dependency
+   - Uses --upgrade-color for accent
+========================= */
+
+.tier-radio{
+  --container_width: 150px;        /* tweak: 140–170 */
+  --h: 22px;                       /* compact height */
+  --radius: 4px;
+  --accent: var(--upgrade-color, #7ec8f5);
+
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: var(--container_width);
+  height: var(--h);
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+body:not(.dark-mode) .tier-radio{
+  background: rgba(0,0,0,0.04);
+  border-color: rgba(0,0,0,0.12);
+}
+
+.tier-radio input{
+  display: none;
+}
+
+.tier-radio label{
+  flex: 1;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.5px;
+  line-height: 1;
+  user-select: none;
+
+  color: rgba(255,255,255,0.78);
+}
+
+body:not(.dark-mode) .tier-radio label{
+  color: rgba(0,0,0,0.65);
+}
+
+/* Highlight bar */
+.tier-radio .selection{
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--container_width) / 4);
+  background: var(--accent);
+  opacity: 0.95;
+  transition: transform 0.16s ease;
+  z-index: 0;
+}
+
+/* Selected label text becomes dark for contrast */
+.tier-radio input:checked + span{
+  color: #121212;
+}
+
+/* Move highlight based on which radio is checked */
+.tier-radio label:nth-child(1) input:checked ~ .selection{ transform: translateX(calc(var(--container_width) * 0 / 4)); }
+.tier-radio label:nth-child(2) input:checked ~ .selection{ transform: translateX(calc(var(--container_width) * 1 / 4)); }
+.tier-radio label:nth-child(3) input:checked ~ .selection{ transform: translateX(calc(var(--container_width) * 2 / 4)); }
+.tier-radio label:nth-child(4) input:checked ~ .selection{ transform: translateX(calc(var(--container_width) * 3 / 4)); }
+
+/* But CSS can't select "~ .selection" from inside label reliably without :has().
+   So we do it with a safer structure: rely on the checked input being a sibling of .selection.
+   (This works because input is inside label, so we need :has() OR JS.)
+*/
+
+/* ✅ Practical fix: keep the visuals consistent even without the sliding bar */
+.tier-radio .selection{
+  display: none;
+}
+.tier-radio input:checked + span{
+  background: var(--accent);
+  color: #121212;
+  height: 100%;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+
+
+
+/* -------------------------
+   Tier has-data indicator
+   (background of the whole segment)
+-------------------------- */
+
+/* each segment can have a background */
+.tier-radio label{
+  position: relative;
+  overflow: hidden;
+  border-radius: 0; /* container already clips */
+}
+
+.tier-radio label.has-data{
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+body:not(.dark-mode) .tier-radio label.has-data{
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+/* make sure checked state still wins (your existing rule) */
+.tier-radio input:checked + span{
+  background: var(--accent) !important;
+  color: #121212;
+}
+
+
+/* -------------------------
+   Tier dividers (I | II | III | ...)
+-------------------------- */
+
+.tier-radio label{
+  position: relative; /* needed for the divider */
+}
+
+/* vertical divider between segments */
+.tier-radio label:not(:last-child)::after{
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 0;
+  width: 1px;
+  height: calc(100% - 6px);
+
+  background: rgba(255,255,255,0.18);
+}
+
+/* light mode tuning */
+body:not(.dark-mode) .tier-radio label:not(:last-child)::after{
+  background: rgba(0,0,0,0.18);
+}
+
+
+
+.tier-radio label.is-complete::before{
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%); /* ✅ vertically centered */
+
+  width: 14px;
+  height: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+
+  line-height: 1;
+  padding-left: 0.5px; /* ✅ tiny optical centering */
+  padding-top: 0.5px;  /* ✅ tiny optical centering */
+
+  background: rgba(40,167,69,0.95);
+  color: #fff;
+
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+  pointer-events: none;
+  z-index: 5;
+}

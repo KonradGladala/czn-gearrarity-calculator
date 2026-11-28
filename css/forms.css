@@ -1,0 +1,22 @@
+/* =========================
+   Value input: remove spinners
+========================= */
+
+.substat-row .substat-value{
+  flex: 0 0 90px !important;  /* fixed width in flex layout */
+  width: 90px !important;
+  max-width: 90px !important;
+}
+
+
+/* Chrome / Edge / Safari */
+#substats input[type="number"]::-webkit-outer-spin-button,
+#substats input[type="number"]::-webkit-inner-spin-button{
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+#substats input[type="number"]{
+  -moz-appearance: textfield;
+}

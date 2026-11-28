@@ -1,0 +1,162 @@
+/* ============================= */
+/* Upgrade Level – Parallelogram Pips */
+/* ============================= */
+#upgrade-pips{
+  display:flex;
+  gap:var(--pip-gap);
+  align-items:center;
+}
+
+.upgrade-pip{
+  width:var(--pip-w);
+  height:var(--pip-h);
+  position:relative;
+  display:inline-block;
+  transition:background .2s, filter .2s;
+}
+
+/* First pip: trapezoid (straight LEFT, slanted RIGHT) */
+.upgrade-pip:first-child{
+  clip-path:polygon(
+    0 0,
+    100% 0,
+    calc(100% - var(--pip-slant)) 100%,
+    0 100%
+  );
+}
+
+/* Other pips: full parallelogram */
+.upgrade-pip:not(:first-child){
+  clip-path:polygon(
+    var(--pip-slant) 0,
+    100% 0,
+    calc(100% - var(--pip-slant)) 100%,
+    0 100%
+  );
+}
+
+/* Filled */
+.upgrade-pip.filled{
+  background-color:var(--upgrade-color);
+}
+
+/* Empty outline (2-layer method) */
+.upgrade-pip.empty{
+  background-color:var(--upgrade-color);
+}
+
+.upgrade-pip.empty::before{
+  content:"";
+  position:absolute;
+  inset:1px;
+  background:var(--pip-bg);
+}
+
+/* inner shape – first pip */
+.upgrade-pip.empty:first-child::before{
+  clip-path:polygon(
+    0 0,
+    100% 0,
+    calc(100% - (var(--pip-slant) - 1px)) 100%,
+    0 100%
+  );
+}
+
+/* inner shape – other pips */
+.upgrade-pip.empty:not(:first-child)::before{
+  clip-path:polygon(
+    calc(var(--pip-slant) - 1px) 0,
+    100% 0,
+    calc(100% - (var(--pip-slant) - 1px)) 100%,
+    0 100%
+  );
+}
+
+.upgrade-pip:hover{
+  cursor:pointer;
+  filter:brightness(1.2);
+}
+
+/* =========================
+   Optional segmented track version
+========================= */
+.upgrade-bar{
+  display:flex;
+  gap:8px;
+}
+
+.upgrade-segment{
+  flex:1;
+  height:16px;
+  background:rgba(255,255,255,0.12);
+  cursor:pointer;
+  border-radius:0;
+  transition:background .15s ease, transform .12s ease;
+}
+
+.upgrade-segment:hover{
+  background:rgba(255,255,255,0.25);
+  transform:scaleY(1.15);
+}
+
+.upgrade-segment.active{
+  background:#7ec8f5;
+  box-shadow:0 0 8px rgba(126,200,245,0.6);
+}
+
+/* =========================
+   Upgrade pip hover preview
+========================= */
+@keyframes pipBlink{
+  0%,100%{opacity:1;}
+  50%{opacity:0.5;}
+}
+
+@keyframes pipBlinkRemove{
+  0%,100%{opacity:1;}
+  50%{opacity:0;}
+}
+
+/* Base overlay layer (used for BOTH add + remove) */
+.upgrade-pip::after{
+  content:"";
+  position:absolute;
+  inset:1px;           /* INNER ONLY -> border will NEVER blink */
+  opacity:0;
+  pointer-events:none;
+}
+
+/* Overlay shape — FIRST pip (inner shape) */
+.upgrade-pip:first-child::after{
+  clip-path:polygon(
+    0 0,
+    100% 0,
+    calc(100% - (var(--pip-slant) - 1px)) 100%,
+    0 100%
+  );
+}
+
+/* Overlay shape — OTHER pips (inner shape) */
+.upgrade-pip:not(:first-child)::after{
+  clip-path:polygon(
+    calc(var(--pip-slant) - 1px) 0,
+    100% 0,
+    calc(100% - (var(--pip-slant) - 1px)) 100%,
+    0 100%
+  );
+}
+
+/* ADD preview */
+.upgrade-pip.preview-add::after{
+  background:var(--preview-add-color, var(--upgrade-color));
+  opacity:1;
+  animation:pipBlink 1.2s ease-in-out infinite;
+}
+
+/* REMOVE preview */
+.upgrade-pip.preview-remove::after{
+  background:var(--pip-bg);
+  opacity:1;
+  animation:pipBlinkRemove 1.5s ease-in-out infinite;
+}
+

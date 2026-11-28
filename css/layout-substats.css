@@ -1,0 +1,199 @@
+/* =========================
+   Substats layout (responsive + compact + no jump)
+   - Keeps the card from growing as much when Main Stat row is added
+   - Shrinks vertical rhythm + control height slightly
+========================= */
+
+/* Each substat row: dropdown + value */
+#substats .substat-row{
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+#substats .substat-row:last-child{
+  margin-bottom: 0;
+}
+
+/* Main Stat row is only one control -> make it a single column */
+#substats .main-stat-row{
+  grid-template-columns: 1fr;
+  margin-bottom: 6px;
+}
+
+/* bootstrap-select wrapper must stretch in grid */
+#substats .substat-row .bootstrap-select{
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* value input fills its grid column */
+#substats .substat-row .substat-value{
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* =========================
+   Compact controls (Substats card only)
+========================= */
+
+#substats-card .bootstrap-select > .dropdown-toggle,
+#substats-card .substat-value{
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 8px !important;
+  font-size: 0.84rem;
+  line-height: 1.15 !important;
+  display: flex;
+  align-items: center;
+}
+
+/* Force toggle to be a fixed-height flex row (prevents jump) */
+#substats-card .bootstrap-select > .dropdown-toggle{
+  display: flex !important;
+  align-items: center !important;
+}
+
+/* Keep selected text aligned consistently */
+#substats-card .bootstrap-select .filter-option,
+#substats-card .bootstrap-select .filter-option-inner,
+#substats-card .bootstrap-select .filter-option-inner-inner{
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  line-height: 1.15 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* If option content includes icons/spans, keep them centered too */
+#substats-card .bootstrap-select .filter-option-inner-inner > *{
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Keep caret vertically centered */
+#substats-card .bootstrap-select .dropdown-toggle .caret{
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin-top: 0 !important;
+}
+
+/* Tighten the header spacing in the Substats card */
+#substats-card .result-header{
+  margin-bottom: 6px !important;
+}
+
+#substats-card .substats-divider{
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,0.10);
+  margin: 6px 0 8px 0;
+}
+
+#substats-card .substats-label{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 0.72rem;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+
+  margin: 4px 0 4px;
+}
+
+/* right-side divider only */
+#substats-card .substats-label::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.10);
+}
+
+
+/* =========================
+   SETTINGS: mirror rows that look EXACTLY like Substats rows
+   (IMPORTANT: scoped to #result-card so it can't mess your other cards)
+========================= */
+
+/* Make the split layout stable (left tight, right fills remaining space) */
+#result-card .settings-split{
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 12px;
+  align-items: start;
+  min-width: 0;
+}
+
+#result-card .settings-left,
+#result-card .settings-right{
+  min-width: 0;
+}
+
+/* Each mirrored row: dropdown + value (same as substats) */
+#result-card .settings-right .settings-mirror-row{
+  display: grid;
+  grid-template-columns: 1fr 90px;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+#result-card .settings-right .settings-mirror-row:last-child{
+  margin-bottom: 0;
+}
+
+/* bootstrap-select wrapper must stretch in the grid */
+#result-card .settings-right .settings-mirror-row .bootstrap-select{
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+}
+
+/* value input fills its grid column */
+#result-card .settings-right .settings-mirror-row .settings-mirror-value{
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Match Substats compact control height */
+#result-card .settings-right .bootstrap-select > .dropdown-toggle,
+#result-card .settings-right .settings-mirror-value{
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 8px !important;
+  font-size: 0.84rem;
+  line-height: 1.15 !important;
+  display: flex;
+  align-items: center;
+}
+
+/* Keep select text centered like Substats */
+#result-card .settings-right .bootstrap-select .filter-option,
+#result-card .settings-right .bootstrap-select .filter-option-inner,
+#result-card .settings-right .bootstrap-select .filter-option-inner-inner{
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  line-height: 1.15 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Caret centered */
+#result-card .settings-right .bootstrap-select .dropdown-toggle .caret{
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  margin-top: 0 !important;
+}
+
+/* Optional: a tiny vertical offset so right side aligns with first checkbox text */
+#result-card .settings-right{
+  padding-top: 2px;
+}

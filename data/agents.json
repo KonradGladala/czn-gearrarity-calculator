@@ -1,0 +1,155 @@
+{
+  "Sereniel": {
+    "name": "Sereniel",
+    "img": "elements/characters/sereniel.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+  "Amir": {
+    "name": "Amir",
+    "img": "elements/characters/amir.webp",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  },
+  "Beryl": {
+    "name": "Beryl",
+    "img": "elements/characters/beryl.webp",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+    "Cassius": {
+    "name": "Cassius",
+    "img": "elements/characters/cassius.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+      "Chizuru": {
+    "name": "Chizuru",
+    "img": "elements/characters/chi.webp",
+    "icon": "elements/Icons/void.png",
+
+    
+    "group": "All Agents"
+  },
+        "Haru": {
+    "name": "Haru",
+    "img": "elements/characters/haru.webp",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+          "Hugo": {
+    "name": "Hugo",
+    "img": "elements/characters/hugo.webp",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  },
+              "Kayron": {
+    "name": "Kayron",
+    "img": "elements/characters/kayron.webp",
+    "icon": "elements/Icons/void.png",
+    "group": "All Agents"
+  },
+                "Khalipe": {
+    "name": "Khalipe",
+    "img": "elements/characters/khalip.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+                  "Lucas": {
+    "name": "Lucas",
+    "img": "elements/characters/lucas.webp",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+                    "Luke": {
+    "name": "Luke",
+    "img": "elements/characters/luke.webp",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  },
+                      "Maribell": {
+    "name": "Maribell",
+    "img": "elements/characters/maribell.webp",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+                        "Mei Lin": {
+    "name": "Mei Lin",
+    "img": "elements/characters/meilin.webp",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+    "Mika": {
+    "name": "Mika",
+    "img": "elements/characters/mika.webp",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+     "Narja": {
+    "name": "Narja",
+    "img": "elements/characters/narja.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+       "Nia": {
+    "name": "Nia",
+    "img": "elements/characters/nia.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+         "Orlea": {
+    "name": "Orlea",
+    "img": "elements/characters/orlea.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+           "Owen": {
+    "name": "Owen",
+    "img": "elements/characters/owen.webp",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+         "Rei": {
+    "name": "Rei",
+    "img": "elements/characters/rei.webp",
+    "icon": "elements/Icons/void.png",
+    "group": "All Agents"
+  },
+           "Renoa": {
+    "name": "Renoa",
+    "img": "elements/characters/renoa.webp",
+    "icon": "elements/Icons/void.png",
+    "group": "All Agents"
+  },
+  "Rin": {
+    "name": "Rin",
+    "img": "elements/characters/rin.webp",
+    "icon": "elements/Icons/void.png",
+    "group": "All Agents"
+  },
+    "Selene": {
+    "name": "Selene",
+    "img": "elements/characters/selene.webp",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+      "Tressa": {
+    "name": "Tressa",
+    "img": "elements/characters/tressa.webp",
+    "icon": "elements/Icons/void.png",
+    "group": "All Agents"
+  },
+       "Veronica": {
+    "name": "Veronica",
+    "img": "elements/characters/veronica.webp",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+     "Yuki": {
+    "name": "Yuki",
+    "img": "elements/characters/yuki.webp",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  }
+}
+

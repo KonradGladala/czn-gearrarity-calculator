@@ -1,0 +1,49 @@
+{
+  "_readme": [
+    "Value of ONE substat roll at its highest possible result, per rarity.",
+    "Fill each null with a number (max roll) or {\"min\": x, \"max\": y}.",
+    "Stats left null are shown as 'no roll data' and excluded from the rating.",
+    "Source: Memory Fragment Probability Spreadsheet (see footer link)."
+  ],
+  "rollValues": {
+    "legendary": {
+      "atk+": null,
+      "def+": null,
+      "hp+": null,
+      "atk%": null,
+      "def%": null,
+      "hp%": null,
+      "critChance": null,
+      "critDamage": null,
+      "ego": null,
+      "extraDamage": null,
+      "damageOverTime": null
+    },
+    "rare": {
+      "atk+": null,
+      "def+": null,
+      "hp+": null,
+      "atk%": null,
+      "def%": null,
+      "hp%": null,
+      "critChance": null,
+      "critDamage": null,
+      "ego": null,
+      "extraDamage": null,
+      "damageOverTime": null
+    },
+    "uncommon": {
+      "atk+": null,
+      "def+": null,
+      "hp+": null,
+      "atk%": null,
+      "def%": null,
+      "hp%": null,
+      "critChance": null,
+      "critDamage": null,
+      "ego": null,
+      "extraDamage": null,
+      "damageOverTime": null
+    }
+  }
+}

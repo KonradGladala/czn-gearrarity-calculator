@@ -1,0 +1,174 @@
+/* =========================
+   Rating card
+========================= */
+:root{
+  --rating-track: rgba(0,0,0,0.08);
+  --rating-line: rgba(0,0,0,0.08);
+  --rating-muted: #6c757d;
+  --grade-S: #ffd700;
+  --grade-A: #10b981;
+  --grade-B: #7ec8f5;
+  --grade-C: #f0a35e;
+  --grade-D: #e05d5d;
+}
+body.dark-mode{
+  --rating-track: rgba(255,255,255,0.08);
+  --rating-line: rgba(255,255,255,0.08);
+  --rating-muted: #9aa0a6;
+}
+
+#rating-card .rating-body{
+  font-size: 0.9rem;
+  min-width: 0;
+}
+
+#rating-card .muted{ color: var(--rating-muted); }
+
+.rating-summary{
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rarity-badge{
+  background: var(--upgrade-color);
+  color: #111;
+  font-weight: 600;
+}
+
+.rating-notice{
+  border: 1px dashed var(--rating-muted);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  color: var(--rating-muted);
+}
+.rating-notice code{ color: inherit; font-weight: 600; }
+
+.rating-section{ margin-bottom: 12px; }
+.rating-section-title{
+  font-size: 0.75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--rating-muted);
+  margin-bottom: 4px;
+}
+
+/* meter */
+.rating-meter{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rating-bar{
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rating-track);
+  overflow: hidden;
+}
+.rating-meter.big .rating-bar{ height: 12px; border-radius: 6px; }
+.rating-fill{
+  height: 100%;
+  border-radius: inherit;
+  background: var(--upgrade-color);
+  transition: width .3s ease;
+}
+.rating-pct{
+  min-width: 3.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rating-meter.big .rating-pct{ font-size: 1.35rem; font-weight: 700; }
+
+.rating-grade{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 4px;
+  font-weight: 700;
+  color: #111;
+}
+.rating-meter.big .rating-grade{ font-size: 1.1rem; }
+.rating-grade.grade-S, .rating-fill.grade-S{ background: var(--grade-S); }
+.rating-grade.grade-A, .rating-fill.grade-A{ background: var(--grade-A); }
+.rating-grade.grade-B, .rating-fill.grade-B{ background: var(--grade-B); }
+.rating-grade.grade-C, .rating-fill.grade-C{ background: var(--grade-C); }
+.rating-grade.grade-D, .rating-fill.grade-D{ background: var(--grade-D); }
+
+.rating-rolls{ font-size: 0.8rem; margin-top: 4px; }
+
+/* table */
+.rating-table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.rating-table th{
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--rating-muted);
+  border-bottom: 1px solid var(--rating-line);
+  padding: 4px 6px;
+}
+.rating-table td{
+  border-bottom: 1px solid var(--rating-line);
+  padding: 5px 6px;
+}
+.rating-table .num{ text-align: right; white-space: nowrap; }
+.rating-table .stat{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rating-table .stat img{ width: 16px; height: 16px; object-fit: contain; }
+.rating-table tr.is-missing td{ opacity: .6; }
+.rating-table tr.is-over td{ color: var(--grade-D); }
+
+.rating-note{
+  font-size: 0.78rem;
+  color: var(--rating-muted);
+  margin: 4px 0;
+}
+.rating-note.warn{ color: var(--grade-D); }
+
+.rating-empty{ margin: 8px 0; }
+
+/* entire-character list */
+.tier-list{ margin-top: 8px; }
+.tier-line{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.tier-line .rating-meter{ flex: 1; }
+.tier-name{
+  width: 2.2em;
+  font-weight: 600;
+  color: var(--rating-muted);
+}
+.tier-line.current .tier-name{ color: var(--upgrade-color); }
+
+/* value over the max possible */
+.substat-value.is-invalid{
+  border-color: var(--grade-D) !important;
+}
+
+.rating-table-wrap{
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 600px){
+  .rating-table{ font-size: 0.78rem; }
+  .rating-table th, .rating-table td{ padding: 4px 3px; }
+  .rating-table .stat img{ display: none; }
+}

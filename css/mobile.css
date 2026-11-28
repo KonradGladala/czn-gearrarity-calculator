@@ -1,0 +1,80 @@
+/* =========================
+   Mobile overrides
+   (keep overrides only)
+========================= */
+
+@media (max-width: 1000px){
+
+  /* Row 1 stacks */
+  .panel-row{
+    flex-direction: column !important;
+  }
+
+  .panel-row .card{
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  /* NEW: Grid area stacks */
+  .panel-grid{
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+
+  .panel-grid > .card{
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Rating no longer spans 2 rows on mobile */
+  #rating-card{
+    min-height: 240px !important;
+  }
+
+  /* Settings full width on mobile */
+  #result-card{
+    width: 100% !important;
+  }
+
+  /* Pips: stop vw shrinking too far on phones */
+  :root{ --pip-w: 44px; }
+
+  /* Navbar alignment on mobile */
+  .navbar{
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 10px;
+  }
+
+  .navbar-brand{
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  .navbar .ml-auto{
+    width: 100% !important;
+    margin-left: 0 !important;
+    justify-content: center !important;
+    flex-wrap: wrap !important;
+    gap: 10px;
+  }
+
+  .navbar .custom-control{
+    margin-left: 0 !important;
+  }
+
+  /* Dropdown list height: fit phone screens */
+  .bootstrap-select .dropdown-menu.inner{
+    max-height: 50vh !important;
+  }
+
+  /* If calculate button was ever vertical, force horizontal on mobile */
+  #calculate-btn{
+    writing-mode: horizontal-tb !important;
+    transform: none !important;
+    height: auto !important;
+  }
+}
