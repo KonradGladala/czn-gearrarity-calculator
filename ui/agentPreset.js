@@ -70,7 +70,14 @@ function setPreview(imgEl, agentsMap, key) {
   imgEl.alt = a.name || "Selected agent";
 }
 
-export async function initAgentPreset() {
+let selectedAgent = null; // agents.json entry (or null for Default)
+
+/** Currently selected agent entry from agents.json, or null for "Default". */
+export function getSelectedAgent() {
+  return selectedAgent;
+}
+
+export async function initAgentPreset({ initialAgent, onChange } = {}) {
   const img = document.getElementById("agent-image");
   const selectEl = document.getElementById("agent-select");
   if (!img || !selectEl) return;
@@ -104,13 +111,21 @@ export async function initAgentPreset() {
   });
 
 
-  // Default selection
-  $select.selectpicker("val", DEFAULT_KEY);
-  setPreview(img, agentsMap, DEFAULT_KEY);
+  const select = (key) => {
+    const k = agentsMap[key] ? key : DEFAULT_KEY;
+    selectedAgent = k === DEFAULT_KEY ? null : { key: k, ...agentsMap[k] };
+    setPreview(img, agentsMap, k);
+    return k;
+  };
+
+  // Initial selection (restored or Default)
+  $select.selectpicker("val", select(initialAgent));
+  onChange?.(selectedAgent);
 
   // Change
   $select.off("changed.bs.select.agentPreset");
   $select.on("changed.bs.select.agentPreset", function () {
-    setPreview(img, agentsMap, this.value);
+    select(this.value);
+    onChange?.(selectedAgent);
   });
 }

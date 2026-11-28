@@ -14,7 +14,7 @@ const RARITY_MAX_UPGRADES = {
   legendary: 5,
 };
 
-export function initRarityUpgrade({ onStateChange } = {}) {
+export function initRarityUpgrade({ onStateChange, initialRarity, initialUpgrade } = {}) {
   let currentUpgrade = 0;
 
   // Buttons you added in HTML (class names from your markup)
@@ -152,8 +152,10 @@ export function initRarityUpgrade({ onStateChange } = {}) {
     raritySelect.selectpicker();
   }
 
-  raritySelect.selectpicker("val", "legendary");
+  const startRarity = RARITY_MAX_UPGRADES[initialRarity] != null ? initialRarity : "legendary";
+  raritySelect.selectpicker("val", startRarity);
   onRarityChange();
+  if (initialUpgrade != null) setUpgrade(initialUpgrade);
 
   raritySelect.on("changed.bs.select", onRarityChange);
 

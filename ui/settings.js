@@ -21,16 +21,66 @@ const MAIN_STAT_OPTIONS = [
   { value: "instinct_dmg", label: "Instinct Damage", icon: "elements/Icons/instinct.png" },
 ];
 
-// settings.js
-export function initSettings() {
+import { load, save } from "./storage.js";
+
+const CHECKBOX_IDS = ["showMaxRolls", "useFlatDist", "showScorePerStat"];
+
+function sanitizeWeight(raw) {
+  let v = String(raw ?? "").replace(",", ".").replace(/[^\d.]/g, "");
+  const dot = v.indexOf(".");
+  if (dot !== -1) v = v.slice(0, dot + 1) + v.slice(dot + 1).replace(/\./g, "").slice(0, 2);
+  return v;
+}
+
+/**
+ * Settings card: display toggles + per-stat weights.
+ * Returns an API the rating uses; `onChange` fires whenever anything changes.
+ */
+export function initSettings({ onChange } = {}) {
   const select = document.querySelector(".settings-mirror");
   const input = document.querySelector(".settings-mirror-value");
   const flatCheckbox = document.getElementById("useFlatDist");
 
-  if (!select) return;
+  const saved = load("settings", {}) || {};
 
-  // Store the value for each stat
-  const statValues = {}; // { [statValue]: userInputValue }
+  // { [statValue]: "1.5" } — user-entered weights
+  const statValues = { ...(saved.weights || {}) };
+
+  const persist = () => {
+    save("settings", {
+      weights: statValues,
+      checks: Object.fromEntries(CHECKBOX_IDS.map((id) => [id, !!document.getElementById(id)?.checked])),
+    });
+  };
+  const changed = () => {
+    persist();
+    onChange?.();
+  };
+
+  // restore checkboxes
+  CHECKBOX_IDS.forEach((id) => {
+    const cb = document.getElementById(id);
+    if (!cb) return;
+    if (saved.checks && id in saved.checks) cb.checked = !!saved.checks[id];
+    if (id !== "useFlatDist") cb.addEventListener("change", changed);
+  });
+
+  const api = {
+    isFlat: () => !!flatCheckbox?.checked,
+    showMaxRolls: () => !!document.getElementById("showMaxRolls")?.checked,
+    showScorePerStat: () => !!document.getElementById("showScorePerStat")?.checked,
+    /** user weights as numbers (only stats the user filled in) */
+    getWeights: () => {
+      const out = {};
+      for (const [k, v] of Object.entries(statValues)) {
+        const n = parseFloat(v);
+        if (Number.isFinite(n)) out[k] = n;
+      }
+      return out;
+    },
+  };
+
+  if (!select || !input) return api;
 
   // Populate dropdown
   select.innerHTML = `
@@ -45,14 +95,16 @@ export function initSettings() {
     `).join("")}
   `;
 
-  // Initialize selectpicker
   $(select).selectpicker({ noneSelectedText: "Select Stat", container: false, dropupAuto: false });
+
+  input.placeholder = "Weight";
+  input.inputMode = "decimal";
 
   // Update input value based on dropdown and flat mode
   const updateInput = () => {
     const val = select.value;
 
-    if (flatCheckbox.checked) {
+    if (flatCheckbox?.checked) {
       input.value = "1.0"; // Always show flat value
       return;
     }
@@ -65,15 +117,18 @@ export function initSettings() {
   // Save user input (only when not using flat mode)
   input.addEventListener("input", () => {
     const val = select.value;
-    if (!val || flatCheckbox.checked) return;
-    statValues[val] = input.value;
+    if (!val || flatCheckbox?.checked) return;
+    const cleaned = sanitizeWeight(input.value);
+    if (cleaned !== input.value) input.value = cleaned;
+    if (cleaned === "") delete statValues[val];
+    else statValues[val] = cleaned;
+    changed();
   });
 
   // Toggle lock/unlock for flat mode
   const toggleLock = () => {
-    const locked = flatCheckbox.checked;
+    const locked = !!flatCheckbox?.checked;
 
-    // Disable input and dropdown button when flat mode
     select.disabled = locked;
     input.disabled = locked;
 
@@ -84,13 +139,17 @@ export function initSettings() {
       btn.tabIndex = locked ? -1 : 0;
     }
 
-    // Update input value based on current state
     updateInput();
-    $(select).selectpicker("render");
+    $(select).selectpicker("refresh");
   };
 
-  flatCheckbox?.addEventListener("change", toggleLock);
+  flatCheckbox?.addEventListener("change", () => {
+    toggleLock();
+    changed();
+  });
 
-  // Apply initial state correctly
-  flatCheckbox?.dispatchEvent(new Event("change")); // triggers toggleLock & sets input
+  // Apply initial state
+  toggleLock();
+
+  return api;
 }

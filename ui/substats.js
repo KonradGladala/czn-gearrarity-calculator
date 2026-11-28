@@ -411,12 +411,39 @@ function setBootstrapSelectDisabled(selectEl, disabled) {
 // =========================
 // Public
 // =========================
-export function initSubstats() {
+export function initSubstats({ initialTierStates, initialTier, onChange } = {}) {
   let lastRarity = null;
   let lastCount = null;
 
-  const tierStates = Object.fromEntries(TIERS.map((t) => [t, emptyTierState()]));
+  const tierStates = Object.fromEntries(
+    TIERS.map((t) => {
+      const saved = initialTierStates?.[t];
+      return [
+        t,
+        saved
+          ? { mainStat: saved.mainStat || "", substats: Array.isArray(saved.substats) ? saved.substats : [] }
+          : emptyTierState(),
+      ];
+    })
+  );
+
+  // restore the selected tier radio before reading it
+  if (initialTier && TIERS.includes(initialTier)) {
+    const radio = document.querySelector(`input[name="weapon-tier"][value="${initialTier}"]`);
+    if (radio) radio.checked = true;
+  }
   let currentTier = getCurrentTier();
+
+  // coalesce many internal updates into one change notification
+  let notifyQueued = false;
+  function notifyChange() {
+    if (!onChange || notifyQueued) return;
+    notifyQueued = true;
+    setTimeout(() => {
+      notifyQueued = false;
+      onChange();
+    }, 0);
+  }
 
   let suppressMainStatEvent = false;
   let switchingTier = false;
@@ -489,10 +516,16 @@ export function initSubstats() {
       label.classList.toggle("has-data", tierHasDataForIndicator(tier, state));
       label.classList.toggle("is-complete", tierIsComplete(state, required));
     });
+
+    notifyChange();
   }
 
   function saveTier(tier) {
-    tierStates[tier] = { mainStat: readMainStat(), substats: readAll() };
+    // keep data of rows that are currently hidden (lower upgrade level),
+    // so raising the level again brings them back
+    const visible = readAll();
+    const hidden = (tierStates[tier]?.substats || []).slice(visible.length);
+    tierStates[tier] = { mainStat: readMainStat(), substats: [...visible, ...hidden] };
     syncTierIndicators();
   }
 
@@ -674,5 +707,15 @@ export function initSubstats() {
   saveTier(currentTier);
   syncTierIndicators();
 
-  return { updateFromState, readSubstatsFromDOM: readAll };
+  return {
+    updateFromState,
+    readSubstatsFromDOM: readAll,
+    getCurrentTier: () => currentTier,
+    getVisibleCount: () => el.children.length,
+    // deep-ish copy so callers can't mutate internal state
+    getTierStates: () =>
+      Object.fromEntries(
+        TIERS.map((t) => [t, { mainStat: tierStates[t].mainStat, substats: tierStates[t].substats.map((x) => ({ ...x })) }])
+      ),
+  };
 }
