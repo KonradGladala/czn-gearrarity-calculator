@@ -27,6 +27,7 @@ export function initCalculate({ getRarityState, substatsApi, settingsApi, getAge
 
   let rollTable = null; // { legendary: {...}, rare: {...}, uncommon: {...} }
   let loadError = null;
+  let isPlaceholder = false;
 
   if (advToggle) {
     advToggle.checked = !!load("advanced", false);
@@ -43,6 +44,7 @@ export function initCalculate({ getRarityState, substatsApi, settingsApi, getAge
     })
     .then((json) => {
       rollTable = json?.rollValues || {};
+      isPlaceholder = json?.placeholder === true;
     })
     .catch((e) => {
       console.error("[Rating] substats.json failed to load:", e);
@@ -166,6 +168,8 @@ export function initCalculate({ getRarityState, substatsApi, settingsApi, getAge
 
     if (loadError) {
       parts.push(`<div class="rating-notice">Couldn't load <code>data/substats.json</code>. Check the browser console.</div>`);
+    } else if (isPlaceholder && result.hasAnyRollData) {
+      parts.push(`<div class="rating-notice">Using <b>example roll values</b>, not real game data, so treat scores as a preview.</div>`);
     } else if (!result.hasAnyRollData) {
       parts.push(`<div class="rating-notice">
         Roll values for <b>${RARITY_LABEL[rarity] || rarity}</b> fragments aren't set yet.
