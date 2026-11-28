@@ -1,13 +1,12 @@
 {
-  "Sereniel": {
-    "name": "Sereniel",
-    "img": "elements/characters/sereniel.webp",
-    "icon": "elements/Icons/instinct.png",
-    "group": "All Agents"
-  },
   "Amir": {
     "name": "Amir",
     "img": "elements/characters/amir.webp",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  },
+  "Anika": {
+    "name": "Anika",
     "icon": "elements/Icons/order.png",
     "group": "All Agents"
   },
@@ -17,105 +16,129 @@
     "icon": "elements/Icons/justice.png",
     "group": "All Agents"
   },
-    "Cassius": {
+  "Blazebell": {
+    "name": "Blazebell",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+  "Cassius": {
     "name": "Cassius",
     "img": "elements/characters/cassius.webp",
     "icon": "elements/Icons/instinct.png",
     "group": "All Agents"
   },
-      "Chizuru": {
+  "Chizuru": {
     "name": "Chizuru",
     "img": "elements/characters/chi.webp",
     "icon": "elements/Icons/void.png",
-
-    
     "group": "All Agents"
   },
-        "Haru": {
+  "Diana": {
+    "name": "Diana",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+  "Haru": {
     "name": "Haru",
     "img": "elements/characters/haru.webp",
     "icon": "elements/Icons/justice.png",
     "group": "All Agents"
   },
-          "Hugo": {
+  "Heidemarie": {
+    "name": "Heidemarie",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+  "Hugo": {
     "name": "Hugo",
     "img": "elements/characters/hugo.webp",
     "icon": "elements/Icons/order.png",
     "group": "All Agents"
   },
-              "Kayron": {
+  "Kayron": {
     "name": "Kayron",
     "img": "elements/characters/kayron.webp",
     "icon": "elements/Icons/void.png",
     "group": "All Agents"
   },
-                "Khalipe": {
+  "Khalipe": {
     "name": "Khalipe",
     "img": "elements/characters/khalip.webp",
     "icon": "elements/Icons/instinct.png",
     "group": "All Agents"
   },
-                  "Lucas": {
+  "Lucas": {
     "name": "Lucas",
     "img": "elements/characters/lucas.webp",
     "icon": "elements/Icons/passion.png",
     "group": "All Agents"
   },
-                    "Luke": {
+  "Luke": {
     "name": "Luke",
     "img": "elements/characters/luke.webp",
     "icon": "elements/Icons/order.png",
     "group": "All Agents"
   },
-                      "Maribell": {
+  "Magna": {
+    "name": "Magna",
+    "img": "elements/characters/magna.webp",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+  "Maribell": {
     "name": "Maribell",
     "img": "elements/characters/maribell.webp",
     "icon": "elements/Icons/passion.png",
     "group": "All Agents"
   },
-                        "Mei Lin": {
+  "Mei Lin": {
     "name": "Mei Lin",
     "img": "elements/characters/meilin.webp",
     "icon": "elements/Icons/passion.png",
     "group": "All Agents"
   },
-    "Mika": {
+  "Mika": {
     "name": "Mika",
     "img": "elements/characters/mika.webp",
     "icon": "elements/Icons/justice.png",
     "group": "All Agents"
   },
-     "Narja": {
+  "Narja": {
     "name": "Narja",
     "img": "elements/characters/narja.webp",
     "icon": "elements/Icons/instinct.png",
     "group": "All Agents"
   },
-       "Nia": {
+  "Nia": {
     "name": "Nia",
     "img": "elements/characters/nia.webp",
     "icon": "elements/Icons/instinct.png",
     "group": "All Agents"
   },
-         "Orlea": {
+  "Nine": {
+    "name": "Nine",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  },
+  "Orlea": {
     "name": "Orlea",
     "img": "elements/characters/orlea.webp",
     "icon": "elements/Icons/instinct.png",
     "group": "All Agents"
   },
-           "Owen": {
+  "Owen": {
     "name": "Owen",
     "img": "elements/characters/owen.webp",
     "icon": "elements/Icons/passion.png",
     "group": "All Agents"
   },
-         "Rei": {
+  "Rei": {
     "name": "Rei",
     "img": "elements/characters/rei.webp",
     "icon": "elements/Icons/void.png",
     "group": "All Agents"
   },
-           "Renoa": {
+  "Renoa": {
     "name": "Renoa",
     "img": "elements/characters/renoa.webp",
     "icon": "elements/Icons/void.png",
@@ -127,29 +150,54 @@
     "icon": "elements/Icons/void.png",
     "group": "All Agents"
   },
-    "Selene": {
-    "name": "Selene",
+  "Rita": {
+    "name": "Rita",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+  "Rossweisse": {
+    "name": "Rossweisse",
+    "icon": "elements/Icons/justice.png",
+    "group": "All Agents"
+  },
+  "Selene": {
+    "name": "Selena",
     "img": "elements/characters/selene.webp",
     "icon": "elements/Icons/passion.png",
     "group": "All Agents"
   },
-      "Tressa": {
+  "Sereniel": {
+    "name": "Sereniel",
+    "img": "elements/characters/sereniel.webp",
+    "icon": "elements/Icons/instinct.png",
+    "group": "All Agents"
+  },
+  "Tenebria": {
+    "name": "Tenebria",
+    "icon": "elements/Icons/passion.png",
+    "group": "All Agents"
+  },
+  "Tiphera": {
+    "name": "Tiphera",
+    "icon": "elements/Icons/order.png",
+    "group": "All Agents"
+  },
+  "Tressa": {
     "name": "Tressa",
     "img": "elements/characters/tressa.webp",
     "icon": "elements/Icons/void.png",
     "group": "All Agents"
   },
-       "Veronica": {
+  "Veronica": {
     "name": "Veronica",
     "img": "elements/characters/veronica.webp",
     "icon": "elements/Icons/passion.png",
     "group": "All Agents"
   },
-     "Yuki": {
+  "Yuki": {
     "name": "Yuki",
     "img": "elements/characters/yuki.webp",
     "icon": "elements/Icons/order.png",
     "group": "All Agents"
   }
 }
-

@@ -18,6 +18,8 @@ function fmtValue(stat, v) {
   const pct = OPT.get(stat)?.label.includes("%");
   return pct ? `${(+v).toFixed(1)}%` : `${Math.round(v)}`;
 }
+// table heading with a short form for small phones
+const h = (full, short) => `<span class="h-full">${full}</span><span class="h-short">${short}</span>`;
 const fmt = (n, d = 2) => (n == null ? "—" : (+n).toFixed(d).replace(/\.?0+$/, "") || "0");
 
 export function initCalculate({ getRarityState, substatsApi, settingsApi, getAgent }) {
@@ -104,11 +106,11 @@ export function initCalculate({ getRarityState, substatsApi, settingsApi, getAge
 
     return `<div class="rating-table-wrap"><table class="rating-table">
       <thead><tr>
-        <th>Substat</th><th class="num">Value</th>
-        ${showMax ? '<th class="num">Max</th>' : ""}
-        <th class="num" title="Value divided by one perfect roll">Rolls</th>
-        <th class="num">Weight</th>
-        ${showScore ? '<th class="num">Score</th>' : ""}
+        <th>Substat</th><th class="num">${h("Value","Val")}</th>
+        ${showMax ? `<th class="num">${h("Max","Max")}</th>` : ""}
+        <th class="num" title="Value divided by one perfect roll">${h("Rolls","Rolls")}</th>
+        <th class="num">${h("Weight","Wt")}</th>
+        ${showScore ? `<th class="num">${h("Score","Pts")}</th>` : ""}
       </tr></thead>
       <tbody>${rows}</tbody>
     </table></div>`;

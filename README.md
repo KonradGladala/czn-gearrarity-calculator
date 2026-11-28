@@ -30,6 +30,10 @@ Stats left `null` show as "no data" and are left out of the rating.
 
 > **Note:** the values in the file now are **example numbers**, not real game data (`"placeholder": true`). The Rating card shows a notice while that flag is on. Replace the numbers with real ones and set `"placeholder": false`.
 
+## Agents
+
+`data/agents.json` lists 35 agents with their attribute icon. These 9 don't have a portrait yet and show their name over the placeholder: Anika, Blazebell, Diana, Heidemarie, Nine, Rita, Rossweisse, Tenebria, Tiphera. To add a portrait, drop a `.webp` in `elements/characters/` and add `"img": "elements/characters/<file>.webp"` to that agent.
+
 Agents in `data/agents.json` can also have an optional `"weights": { "critDamage": 1.5, "hp+": 0 }` object. Weights you type in Settings take priority over these.
 
 ## Development
